@@ -5,13 +5,26 @@
 <title>Grading</title>
 
 <style>
+    body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 30px;
+    }   
+
     .container {
-        display: flex;
-        flex-direction: column;
-        width: 350px;
-        gap: 10px;
-        font-family: Arial, sans-serif;
-    }
+    display: flex;
+    flex-direction: column;
+    width: 350px;
+    gap: 10px;
+    font-family: Arial, sans-serif;
+
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    padding: 20px;
+    background-color: #f9f9f9;
+}
+
 
     .row {
         display: flex;
@@ -60,6 +73,35 @@
         padding: 15px;
         border-radius: 8px;
     }
+    
+    .table-container {
+    margin-top: 30px;
+    width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+
+    border: 2px solid #ccc;
+    border-radius: 12px;
+    padding: 20px;
+    background-color: #ffffff;
+    }
+
+    .table-container h3 {
+    text-align: center;
+    margin-top: 0;
+    }
+
+    table {
+    width: 100%;            
+    border-collapse: collapse;
+    font-size: 16px;         
+    }
+
+    th, td {
+    padding: 12px 16px;
+    text-align: center;
+    }
+
 </style>
 </head>
 
@@ -104,6 +146,29 @@
     </div>
 
 </div>
+
+<div class="table-container">
+  <h3>Grade Records</h3>
+
+  <table border="1" cellpadding="8" style="border-collapse: collapse;">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Subject</th>
+        <th>Total Score</th>
+        <th>Grade</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="grade-table-body">
+      <tr>
+        <td colspan="5" style="text-align:center;">No data.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
 
 <script>
    function validateScore(score) {
@@ -231,6 +296,10 @@ function handleCalculate() {
   };
 
   saveToStorage(data);
+
+const updatedData = loadFromStorage();
+renderTable(updatedData);
+
 }
 
 function handleClear() {
@@ -245,8 +314,7 @@ function handleClear() {
 
 window.addEventListener("DOMContentLoaded", () => {
   const data = loadFromStorage();
-  console.log("Loaded data:", data);
-
+  renderTable(data);
 });
 
 document.getElementById("btn-calculate")
@@ -254,6 +322,31 @@ document.getElementById("btn-calculate")
 
 document.getElementById("btn-clear")
   .addEventListener("click", handleClear);
+
+function renderTable(data) {
+  const tableBody = document.getElementById("grade-table-body");
+
+  if (!data || data.length === 0) {
+    tableBody.innerHTML = `
+      <tr>
+        <td colspan="5" style="text-align:center;">No data.</td>
+      </tr>
+    `;
+    return;
+  }
+
+  tableBody.innerHTML = data
+    .map(item => `
+      <tr>
+        <td>${item.name}</td>
+        <td>${item.subject}</td>
+        <td>${item.score}</td>
+        <td>${item.grade}</td>
+        <td>${item.status}</td>
+      </tr>
+    `)
+    .join("");
+}
 
 </script>
 
