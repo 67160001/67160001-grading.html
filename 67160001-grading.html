@@ -106,23 +106,61 @@
 </div>
 
 <script>
-    document.getElementById("btn-calculate").onclick = function () {
-        let total =
-            Number(midterm-score.value) +
-            Number(final-score.value) +
-            Number(assignment-score.value);
+    function validateScore(score) {
+  if (score === "" || score === null || score === undefined) {
+    return false;
+  }
 
-        total-score.innerText = total;
-        final-grade.innerText = total >= 50 ? "Pass" : "Fail";
-        pass-status.innerText = total >= 50 ? "ผ่าน" : "ไม่ผ่าน";
+  const num = Number(score);
 
-        result-container.style.display = "block";
-    };
+  if (isNaN(num)) {
+    return false;
+  }
 
-    document.getElementById("btn-clear").onclick = function () {
-        document.querySelectorAll("input").forEach(i => i.value = "");
-        result-container.style.display = "none";
-    };
+  if (num < 0 || num > 100) {
+    return false;
+  }
+
+  return true;
+}
+
+function calculateScore(midterm, final, assignment) {
+  const totalScore =
+    (midterm * 0.2) +
+    (final * 0.5) +
+    (assignment * 0.3);
+
+  return totalScore;
+}
+
+function getGrade(score) {
+  if (score >= 80 && score <= 100) {
+    return "A";
+  } else if (score >= 70) {
+    return "B";
+  } else if (score >= 60) {
+    return "C";
+  } else if (score >= 50) {
+    return "D";
+  } else {
+    return "F";
+  }
+}
+
+function saveToStorage(data) {
+  let studentData = localStorage.getItem("studentData");
+
+  if (studentData) {
+    studentData = JSON.parse(studentData);
+  } else {
+    studentData = [];
+  }
+
+  studentData.push(data);
+
+  localStorage.setItem("studentData", JSON.stringify(studentData));
+}
+
 </script>
 
 </body>
