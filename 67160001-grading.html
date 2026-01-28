@@ -106,7 +106,7 @@
 </div>
 
 <script>
-    function validateScore(score) {
+   function validateScore(score) {
   if (score === "" || score === null || score === undefined) {
     return false;
   }
@@ -147,6 +147,14 @@ function getGrade(score) {
   }
 }
 
+function getStatus(grade) {
+  if (grade === "F") {
+    return "FAIL";
+  } else {
+    return "PASS";
+  }
+}
+
 function saveToStorage(data) {
   let studentData = localStorage.getItem("studentData");
 
@@ -170,6 +178,7 @@ function loadFromStorage() {
     return null;
   }
 }
+
 
 </script>
 
