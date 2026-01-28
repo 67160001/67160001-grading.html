@@ -161,6 +161,16 @@ function saveToStorage(data) {
   localStorage.setItem("studentData", JSON.stringify(studentData));
 }
 
+function loadFromStorage() {
+  const studentData = localStorage.getItem("studentData");
+
+  if (studentData) {
+    return JSON.parse(studentData);
+  } else {
+    return null;
+  }
+}
+
 </script>
 
 </body>
