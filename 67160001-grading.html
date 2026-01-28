@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Grading</title>
+
+<style>
+    .container {
+        display: flex;
+        flex-direction: column;
+        width: 350px;
+        gap: 10px;
+        font-family: Arial, sans-serif;
+    }
+
+    .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    input {
+        padding: 10px;
+        border: 2px solid #999;
+        border-radius: 5px;
+        width: 180px;
+    }
+
+    input:focus {
+        background-color: #eef;
+        border-color: blue;
+        outline: none;
+    }
+
+    .buttons {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    #btn-calculate {
+        background-color: blue;
+        color: white;
+        padding: 10px;
+        border: none;
+        border-radius: 5px;
+    }
+
+    #btn-clear {
+        background-color: gray;
+        color: white;
+        padding: 10px;
+        border: none;
+        border-radius: 5px;
+    }
+
+    #result-container {
+        display: none;
+        background-color: #e8f5e9;
+        border-left: 4px solid green;
+        padding: 15px;
+        border-radius: 8px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="row">
+        <label>Name</label>
+        <input id="student-name">
+    </div>
+
+    <div class="row">
+        <label>Subject</label>
+        <input id="subject-name">
+    </div>
+
+    <div class="row">
+        <label>Midterm</label>
+        <input id="midterm-score" type="text">
+    </div>
+
+    <div class="row">
+        <label>Final</label>
+        <input id="final-score" type="text">
+    </div>
+
+    <div class="row">
+        <label>Assignment</label>
+        <input id="assignment-score" type="text">
+    </div>
+
+    <div class="buttons">
+        <button id="btn-calculate">Calculate Grade</button>
+        <button id="btn-clear">Clear</button>
+    </div>
+
+    <div id="result-container">
+        <p>Total Score: <span id="total-score">0</span></p>
+        <p>Final Grade: <span id="final-grade">-</span></p>
+        <p>Status: <span id="pass-status">-</span></p>
+    </div>
+
+</div>
+
+<script>
+    document.getElementById("btn-calculate").onclick = function () {
+        let total =
+            Number(midterm-score.value) +
+            Number(final-score.value) +
+            Number(assignment-score.value);
+
+        total-score.innerText = total;
+        final-grade.innerText = total >= 50 ? "Pass" : "Fail";
+        pass-status.innerText = total >= 50 ? "ผ่าน" : "ไม่ผ่าน";
+
+        result-container.style.display = "block";
+    };
+
+    document.getElementById("btn-clear").onclick = function () {
+        document.querySelectorAll("input").forEach(i => i.value = "");
+        result-container.style.display = "none";
+    };
+</script>
+
+</body>
+</html>
