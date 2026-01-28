@@ -244,6 +244,17 @@ function handleClear() {
   document.getElementById("result-container").style.display = "none";
 }
 
+window.addEventListener("DOMContentLoaded", () => {
+  const data = loadFromStorage();
+  console.log("Loaded data:", data);
+
+});
+
+document.getElementById("btn-calculate")
+  .addEventListener("click", handleCalculate);
+
+document.getElementById("btn-clear")
+  .addEventListener("click", handleClear);
 
 </script>
 
