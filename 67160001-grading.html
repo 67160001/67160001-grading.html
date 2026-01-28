@@ -179,6 +179,86 @@ function loadFromStorage() {
   }
 }
 
+function handleCalculate() {
+  // 1. Get values จาก input fields
+  const name = document.getElementById("student-name").value.trim();
+  const subject = document.getElementById("subject").value.trim();
+  const midterm = document.getElementById("midterm").value;
+  const final = document.getElementById("final").value;
+  const assignment = document.getElementById("assignment").value;
+
+  // 2. Validate input
+  if (name === "" || subject === "") {
+    alert("Please enter student name and subject");
+    return;
+  }
+
+  // ตรวจสอบว่าเป็นตัวเลข
+  if (
+    isNaN(midterm) ||
+    isNaN(final) ||
+    isNaN(assignment)
+  ) {
+    alert("Please enter valid numbers only");
+    return;
+  }
+
+  // ตรวจสอบช่วงคะแนน
+  if (
+    !validateScore(midterm) ||
+    !validateScore(final) ||
+    !validateScore(assignment)
+  ) {
+    alert("All scores must be between 0-100");
+    return;
+  }
+
+  // 3. Calculate score
+  const score = calculateScore(
+    Number(midterm),
+    Number(final),
+    Number(assignment)
+  );
+
+  // 4. Convert score to Letter Grade
+  const grade = getGrade(score);
+
+  // 5. PASS / FAIL
+  const status = getStatus(grade);
+
+  // 6. Display results
+  document.getElementById("result-score").innerText = score;
+  document.getElementById("result-grade").innerText = grade;
+  document.getElementById("result-status").innerText = status;
+  document.getElementById("result-section").style.display = "block";
+
+  // 7. Prepare data object
+  const data = {
+    name: name,
+    subject: subject,
+    midterm: Number(midterm),
+    final: Number(final),
+    assignment: Number(assignment),
+    score: score,
+    grade: grade,
+    status: status
+  };
+
+  // 8. Save to localStorage
+  saveToStorage(data);
+}
+
+function handleClear() {
+  // 1. Clear input fields
+  document.getElementById("student-name").value = "";
+  document.getElementById("subject").value = "";
+  document.getElementById("midterm").value = "";
+  document.getElementById("final").value = "";
+  document.getElementById("assignment").value = "";
+
+  // 2. ซ่อน result section
+  document.getElementById("result-section").style.display = "none";
+}
 
 </script>
 
