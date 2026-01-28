@@ -1,0 +1,21 @@
+function validateScore(score) {
+  // ไม่ให้ค่าว่าง (null, undefined, หรือ string ว่าง)
+  if (score === "" || score === null || score === undefined) {
+    return false;
+  }
+
+  // แปลงค่าเป็นตัวเลข
+  const num = Number(score);
+
+  // ต้องไม่เป็น NaN
+  if (isNaN(num)) {
+    return false;
+  }
+
+  // ต้องอยู่ในช่วง 0 - 100
+  if (num < 0 || num > 100) {
+    return false;
+  }
+
+  return true;
+}
