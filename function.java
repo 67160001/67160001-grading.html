@@ -19,3 +19,12 @@ function validateScore(score) {
 
   return true;
 }
+
+function calculateScore(midterm, final, assignment) {
+  const totalScore =
+    (midterm * 0.2) +
+    (final * 0.5) +
+    (assignment * 0.3);
+
+  return totalScore;
+}
